@@ -1,8 +1,8 @@
 # Yooka-Laylee på norsk
 
-**Last ned installatøren (anbefalt): [Windows](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-windows-x64.zip) · [Linux](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-linux-x64.tar.gz)**
+**Last ned installatøren (anbefalt): [Windows](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.1/yooka-laylee-norsk-v0.3.1-windows-x64.zip) · [Linux](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.1/yooka-laylee-norsk-v0.3.1-linux-x64.tar.gz)**
 
-[Installasjonsveiledning](INSTALLASJON.md) · [Kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-kun-oversettelsen.zip) · [Alle spill](https://github.com/mortelil/spill-pa-norsk)
+[Installasjonsveiledning](INSTALLASJON.md) · [Kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.1/yooka-laylee-norsk-v0.3.1-kun-oversettelsen.zip) · [Alle spill](https://github.com/mortelil/spill-pa-norsk)
 
 Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspillet fra 2017, ikke Yooka-Replaylee.
 
@@ -21,7 +21,7 @@ Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspille
 
 ## Har du allerede BepInEx?
 
-[ZIP-en med kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-kun-oversettelsen.zip) inneholder ferdige modfiler for Windows/Proton og native Linux. Den krever et kompatibelt BepInEx-oppsett; følg [manuell installasjon](MANUELL-INSTALLASJON.md).
+[ZIP-en med kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.1/yooka-laylee-norsk-v0.3.1-kun-oversettelsen.zip) inneholder ferdige modfiler for Windows/Proton og native Linux. Den krever et kompatibelt BepInEx-oppsett; følg [manuell installasjon](MANUELL-INSTALLASJON.md).
 
 ## Teststatus
 
@@ -32,3 +32,5 @@ Native Linux er kjørt i en isolert spillkopi med kontroll av tekstene og språk
 [Meld en feil](https://github.com/mortelil/yooka-laylee-norsk/issues/new/choose) · [Foreslå en rettelse](CONTRIBUTING.md) · [Språkguide](TRANSLATION_GUIDE.md)
 
 Uoffisiell fanoversettelse. [Rettigheter og ansvar](LICENSE)
+
+Installatøren vedlikeholdes i [Spill på norsk – felles installatør](https://github.com/mortelil/spill-pa-norsk-installer). Ferdige nedlastinger for dette spillet ligger i lenkene øverst.
