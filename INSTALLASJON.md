@@ -26,9 +26,7 @@ I Steam → **Egenskaper → Generelt → Startalternativer**, lim inn linja som
 
 Har du egne startalternativer, behold dem. For Proton legges `winhttp=n,b` til eksisterende WINEDLLOVERRIDES. Ikke legg til en ny `%command%`. Programmet endrer ikke Steam-konfigurasjonen.
 
-## Fra en eldre oversettelse eller med andre modder
-
-**v0.1.0/v0.2.0 må avinstalleres med den gamle pakken først.** De endret originale spillfiler; denne utgaven laster norsk i minnet. Behold gamle sikkerhetskopier til avinstalleringen er ferdig. Ikke legg eldre spillfiler over en nyere spillutgave. [Tidligere installasjonsveiledning](https://github.com/mortelil/yooka-laylee-norsk/blob/v0.2.0/INSTALLASJON.md).
+## Andre modder
 
 Eksisterende BepInEx-filer må passe med det testede oppsettet. Fremmede filer eller andre oppstartsinnstillinger blir ikke overskrevet. Du får en forklaring hvis noe må avklares. For eksisterende oppsett finnes [kun oversettelsen og manuell veiledning](https://github.com/mortelil/yooka-laylee-norsk/blob/main/MANUELL-INSTALLASJON.md).
 

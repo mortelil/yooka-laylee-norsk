@@ -19,8 +19,6 @@ Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspille
 4. På Linux: kopier det viste Steam-startalternativet. [Se veiledningen](INSTALLASJON.md) hvis du allerede har egne valg.
 5. Start fra Steam. Åpne **Options → Language**, gå helt til høyre og velg **Norsk bokmål**.
 
-**Bruker du v0.1.0/v0.2.0?** Avinstaller først med den gamle pakken. Den nye løsningen endrer ikke originale spillfiler. [Oppgradering og hjelp](INSTALLASJON.md).
-
 ## Har du allerede BepInEx?
 
 [ZIP-en med kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-kun-oversettelsen.zip) inneholder ferdige modfiler for Windows/Proton og native Linux. Den krever et kompatibelt BepInEx-oppsett; følg [manuell installasjon](MANUELL-INSTALLASJON.md).

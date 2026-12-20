@@ -2,7 +2,7 @@
 
 ## v0.3.0 – grafisk installatør og native Linux
 
-Felles installatør for Windows og Linux, med automatisk valg mellom Windows/Proton og native Linux x64. BepInEx laster norsk i minnet; originale spillfiler endres ikke. Egen ZIP med ferdige modfiler og oppdatert installasjonsveiledning. De 2942 tekstendringene er uendret fra språkvelgeren i v0.2.0. Eldre patch må avinstalleres før oppgradering.
+Felles installatør for Windows og Linux, med automatisk valg mellom Windows/Proton og native Linux x64. BepInEx laster norsk i minnet; originale spillfiler endres ikke. Egen ZIP med ferdige modfiler og oppdatert installasjonsveiledning. De 2942 tekstendringene er uendret fra språkvelgeren i v0.2.0.
 
 ## v0.2.0 – forhåndsutgave
 

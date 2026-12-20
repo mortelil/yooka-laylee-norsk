@@ -5,9 +5,8 @@
 Gjelder originalspillet fra 2017, Steam-bygg 5047809, Windows x64/Proton og native Linux x64. Ikke Yooka-Replaylee eller 32-bit-utgaven.
 
 1. Lukk spillet. Finn spillmappa i Steam: høyreklikk spillet → **Behandle → Bla igjennom lokale filer**.
-2. Hvis du bruker v0.1.0/v0.2.0, avinstaller først med den gamle pakken. Ikke slett sikkerhetskopier eller legg gamle spillfiler over nyere. Den nye metoden krever original Assembly-CSharp.dll og text.en_gb.
-3. Kopier **innholdet** av `Windows-Proton` til mappa med `YookaLaylee64.exe`, eller innholdet av `Linux-native` til mappa med `YookaLaylee.x86_64`. Behold eksisterende BepInEx og andre modder. Stopp ved ukjente filkonflikter.
-4. I `BepInEx/config/BepInEx.cfg`: sett følgende verdier under de eksisterende seksjonene (ikke legg til dupliserte seksjoner). Behold andre innstillinger.
+2. Kopier **innholdet** av `Windows-Proton` til mappa med `YookaLaylee64.exe`, eller innholdet av `Linux-native` til mappa med `YookaLaylee.x86_64`. Behold eksisterende BepInEx og andre modder. Stopp ved ukjente filkonflikter.
+3. I `BepInEx/config/BepInEx.cfg`: sett følgende verdier under de eksisterende seksjonene (ikke legg til dupliserte seksjoner). Behold andre innstillinger.
 
 ```ini
 [Preloader.Entrypoint]
