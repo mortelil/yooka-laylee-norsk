@@ -99,6 +99,9 @@ def prepare():
                     z.writestr('Linux-oppsett/'+name,(bundle/m['payload_dir']/name).read_bytes())
         z.writestr('LESMEG.md',(ROOT.parent/'MANUELL-INSTALLASJON.md').read_bytes())
         z.writestr('LICENSE',(ROOT.parent/'LICENSE').read_bytes())
+        for name in ('BepInEx-MIT.txt','Doorstop-LGPL-2.1.txt'):
+            z.writestr('licenses/'+name,(ROOT/'inputs'/name).read_bytes())
+        z.writestr('THIRD-PARTY-NOTICES.txt','Linux-oppsett/run_bepinex.sh er BepInEx/UnityDoorstop sitt oppstartsskript med Yooka-Laylee-tilpasning. Full skriptkilde følger med. Se licenses/ for tredjepartsvilkårene; oversettelsens distribusjonsbegrensninger gjelder ikke denne koden. Oppstrøms: https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6\n')
     print('Kontrollert 2942 tekster. Pakker for Windows/Proton og native Linux klare.')
     return bundle,out
 
