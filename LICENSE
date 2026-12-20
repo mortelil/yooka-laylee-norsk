@@ -1,0 +1,11 @@
+Lisensoversikt for mortelils egne bidrag
+
+MIT gjelder programkoden i bygg.py og patch.py. Se LICENSES/MIT.txt.
+CC0 1.0 Universal gjelder mortelils egne rettigheter i oversettelsesbidragene
+i nb/, de tilsvarende endringene i endringer.json, tekst-ID-lista og
+dokumentasjonen, inkludert malene. Se LICENSES/CC0-1.0.txt.
+
+Lisensene omfatter bare rettigheter mortelil kan disponere. De gir ingen
+ytterligere rettigheter til originalspillet, originalteksten, navn eller
+andre beskyttede elementer. Tredjepartsverktøy har egne vilkår.
+Prosjektet leveres uten garanti. Ansvar fraskrives så langt loven tillater.
