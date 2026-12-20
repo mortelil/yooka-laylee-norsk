@@ -9,6 +9,7 @@ import shutil
 import psutil
 import configparser
 import stat
+import sys
 
 class InstallError(Exception):
     pass
@@ -140,7 +141,7 @@ class Installer:
         if len(matches) != 1:
             raise InstallError('Velg én spillutgave: mappa med YookaLaylee64.exe (Windows/Proton) eller YookaLaylee.x86_64 (native Linux). Ikke bland utgavene i samme mappe.')
         key, variant = matches[0]
-        if key == 'linux' and os.name == 'nt':
+        if key == 'linux' and sys.platform == 'win32':
             raise InstallError('Native Linux-utgaven må installeres fra Linux.')
         self.game = {**self.catalog, **variant, 'variant': key}
 

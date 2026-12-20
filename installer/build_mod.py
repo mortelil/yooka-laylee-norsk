@@ -12,6 +12,8 @@ def build_mod():
     with zipfile.ZipFile(ROOT/'inputs/bepinex.zip') as z:
         for name in ('BepInEx.dll','Mono.Cecil.dll'):(refs/name).write_bytes(z.read('BepInEx/core/'+name))
     lines=subprocess.check_output(['dotnet','--list-sdks'],text=True).splitlines()
+    lines=[line for line in lines if line.startswith('8.')]
+    if not lines:raise RuntimeError('Installer .NET SDK 8 for å bygge modden.')
     version,folder=lines[-1].split(' ',1)
     csc=Path(folder.strip('[]'))/version/'Roslyn/bincore/csc.dll'
     for name in ('YookaNorsk','NorskPatcher'):

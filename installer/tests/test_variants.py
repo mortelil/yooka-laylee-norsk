@@ -20,7 +20,7 @@ class VariantTests(unittest.TestCase):
     def snapshot(self):return self.fixture.snapshot()
     def test_native_selected_and_removed(self):
         (self.game/'Game.exe').rename(self.game/'Game.x86_64')
-        with patch('core.os.name','posix'):
+        with patch('core.sys.platform','linux'):
             self.engine.install(self.game)
             self.assertEqual(self.engine.game['variant'],'linux')
             self.engine.uninstall(self.game)
@@ -31,7 +31,7 @@ class VariantTests(unittest.TestCase):
     def test_receipt_from_other_platform_not_adopted(self):
         self.engine.install(self.game)
         (self.game/'Game.exe').rename(self.game/'Game.x86_64')
-        with patch('core.os.name','posix'):
+        with patch('core.sys.platform','linux'):
             with self.assertRaisesRegex(core.InstallError,'annen spillutgave'):self.engine.install(self.game)
     def test_configuration_comments_allowed_settings_preserved(self):
         name='BepInEx/config/BepInEx.cfg';contents=b'[Preloader]\nType = Correct\n'
