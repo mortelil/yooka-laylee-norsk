@@ -21,3 +21,12 @@ endringer.json
 *.dll
 *.exe
 *.pdb
+
+lab/
+release/
+installer/inputs/
+installer/bundle/
+installer/build/
+installer/native/
+installer/*.spec
+mod/bin/

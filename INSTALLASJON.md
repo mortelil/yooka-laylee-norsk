@@ -1,27 +1,45 @@
 # Installer norsk i Yooka-Laylee
 
-1. Lukk spillet. Finn spillmappen i Steam via **Administrer → Bla gjennom lokale filer**. Velg mappen med YookaLaylee64.exe. Ta gjerne en ekstra kopi av YookaLaylee64_Data/Managed/Assembly-CSharp.dll utenfor spillmappen.
-2. Pakk ut ZIP-fila i en egen mappe og behold den. Du trenger Python 3.10+ med pip og venv, Mono 6 med kommandoen `mono` og Mono.Cecil 0.11.1 i Monos bibliotek eller ved siden av Build.exe. På Ubuntu kan du bruke mono-devel og libmono-cecil-private-cil. På SteamOS kan du bruke en eksisterende Distrobox med tilgang til spillmappen. På Windows må Mono være i PATH.
-3. Åpne terminalen i utpakket mappe og erstatt eksempelstien med spillmappen.
+Vi anbefaler installatøren. Den inkluderer BepInEx og oversettelsen og finner riktig oppsett for spillet ditt. Ingen Python, Mono-verktøy eller terminal er nødvendig.
 
-**Linux og SteamOS**
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python install.py installer "/sti/til/YookaLaylee"
-```
+[Windows](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-windows-x64.zip) · [Linux](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-linux-x64.tar.gz)
 
-**Windows PowerShell**
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe install.py installer "C:\sti\til\YookaLaylee"
-```
+Gjelder originalspillet fra 2017, Steam-bygg **5047809**, Windows x64 / Proton og **native Linux x64**. Ikke Yooka-Replaylee eller 32-bit-utgaven. Linux-installatøren støtter begge spillutgavene.
 
-4. Vent på OK. Start spillet og gå til **Options → Language**. Gå helt til høyre for Norsk bokmål. Se etter «Språk». Velg English for å bytte tilbake. Norsk gjelder hele installasjonen og lagres i Managed/Norsk.valg. Spillmappen må være skrivbar.
+## Installer
 
-## Avinstallering og feil
+1. Last ned pakken for operativsystemet ditt. Pakk ut hele mappa **YookaLaylee-Norsk**.
+2. Lukk spillet. Åpne **Spill-pa-norsk.exe** på Windows eller **Spill-pa-norsk** på Linux. Behold alle filene i programmappa samlet.
+3. Installatøren finner Steam-spillet. Hvis du må velge mappe selv: høyreklikk spillet i Steam → **Behandle → Bla igjennom lokale filer**. Windows/Proton har `YookaLaylee64.exe`; native Linux har `YookaLaylee.x86_64`.
+4. Vent på filkontrollen, kryss av for at spillet er lukket og trykk **Installer norsk**.
+5. På Linux: følg oppstartsveiledningen som vises for den gjenkjente spillutgaven. Se nedenfor.
+6. Start fra Steam. Åpne **Options → Language**, gå helt til høyre og velg **Norsk bokmål**. Velg English for å bytte tilbake.
 
-Lukk spillet og gjenta siste kommando med `avinstaller` i stedet for `installer` før oppdateringer. Behold Managed/Assembly-CSharp.dll.norsk.bak og Norsk.json fram til da. Verktøyet gjenoppretter spillkoden og fjerner norskpakken. Det endrer ingen lagringsfiler. Ved avinstallasjon brukes profilens vanlige språk.
+Linux-installatøren krever glibc 2.35 eller nyere og systembiblioteker for Qt/X11 eller Wayland. Native Linux-støtte gjelder x64. Steam Deck er ikke fysisk testet.
 
-Hvis norsk mangler, kontroller spillmappe, skrivetilgang og versjon. Steam kan ha erstattet spillkoden. Ved versjonsfeil, ta vare på sikkerhetskopiene og bruk Steams kontroll av spillfiler. Dette kan tilbakestille andre modder. Unngå å legge gammel spillkode over en nyere utgave. [Meld fra om manglende tegn eller andre feil](https://github.com/mortelil/yooka-laylee-norsk/issues/new/choose).
+## Oppstart på Linux
+
+I Steam → **Egenskaper → Generelt → Startalternativer**, lim inn linja som installatøren viser hvis feltet er tomt:
+
+- **Native Linux:** `sh ./run_bepinex.sh %command%`. Ikke tving Proton. Oppstartsskriptet bruker Mono-biblioteket som allerede følger med spillet. Ingen nye systempakker kreves av denne tilpasningen.
+- **Windows / Proton:** `WINEDLLOVERRIDES="winhttp=n,b" %command%`. Bruk Windows-utgaven gjennom Proton.
+
+Har du egne startalternativer, behold dem. For Proton legges `winhttp=n,b` til eksisterende WINEDLLOVERRIDES. Ikke legg til en ny `%command%`. Programmet endrer ikke Steam-konfigurasjonen.
+
+## Andre modder
+
+Eksisterende BepInEx-filer må passe med det testede oppsettet. Fremmede filer eller andre oppstartsinnstillinger blir ikke overskrevet. Du får en forklaring hvis noe må avklares. For eksisterende oppsett finnes [kun oversettelsen og manuell veiledning](https://github.com/mortelil/yooka-laylee-norsk/blob/main/MANUELL-INSTALLASJON.md).
+
+Fjern norsk før du bytter mellom native Linux og Windows/Proton. Ikke bland de to spillutgavene eller modlasterne i samme mappe.
+
+## Oppdater og fjern
+
+Åpne installatøren igjen, kontroller spillmappa og velg **Oppdater norsk** eller **Fjern norsk**. Bare de registrerte og uendrede språkfilene fjernes. Originalfiler, BepInEx, andre modder og lagrede spill beholdes.
+
+Norsk språkvalg lagres i den aktuelle spillutgavens `Managed/Norsk.valg` og gjelder hele installasjonen. Velg engelsk før fjerning hvis du ikke ønsker å huske norsk ved reinstallasjon. Spillmappa må være skrivbar.
+
+Vanlige skrivefeil rulles tilbake. Ved strømbrudd eller tvungen avslutning beholdes lås og gjenopprettingskopier i `.spill-pa-norsk`; kontakt prosjektet før du fjerner dem.
+
+## Lisenser og kilder
+
+Se `licenses/`, `sources/` og `THIRD-PARTY-NOTICES.txt` i pakken. Tredjepartsbibliotekene beholder egne lisenser. UnityDoorstop-kilder følger med; installatør-, mod- og Qt/PySide6-kilder ligger i den separate `gui-kilder.zip`, som ikke trengs for installasjon.

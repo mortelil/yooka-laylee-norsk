@@ -1,19 +1,31 @@
 # Yooka-Laylee på norsk
 
-**[Last ned norsk bokmål (ZIP)](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.2.0/yooka-laylee-norsk-v0.2.0.zip)** · [Installasjonsveiledning](INSTALLASJON.md) · [Alle spill](https://github.com/mortelil/spill-pa-norsk)
+**Last ned installatøren (anbefalt): [Windows](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-windows-x64.zip) · [Linux](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-linux-x64.tar.gz)**
 
-Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspillet, ikke Yooka-Replaylee.
+[Installasjonsveiledning](INSTALLASJON.md) · [Kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-kun-oversettelsen.zip) · [Alle spill](https://github.com/mortelil/spill-pa-norsk)
 
-**Spillutgave** · Steam · originalspillet fra 2017<br>
-**Du trenger** · Windows x64-utgaven (bygg 5047809), Python 3.10 eller nyere, Mono 6 og Mono.Cecil 0.11.1.
+Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspillet fra 2017, ikke Yooka-Replaylee.
+
+**Spillutgave** · Steam-bygg 5047809 · Windows x64, Windows via Proton, eller native Linux x64.<br>
+**Alt følger med** · Installatøren inkluderer BepInEx og oversettelsen. Du trenger ikke Python eller Mono-verktøy.
 
 ![Yooka-Laylee – Norsk melding om automatisk lagring](skjermbilde.png)
 
 ## Slik kommer du i gang
 
-1. Lukk spillet og finn mappa med `YookaLaylee64.exe`. Ta en kopi av `YookaLaylee64_Data/Managed/Assembly-CSharp.dll` før installasjon.
-2. Pakk ut ZIP-fila og [kjør kommandoene for ditt system](INSTALLASJON.md).
-3. Start spillet og åpne **Options → Language**. Gå helt til høyre og velg **Norsk bokmål**.
+1. Last ned pakken for operativsystemet ditt og pakk ut hele **YookaLaylee-Norsk**.
+2. Lukk spillet og åpne **Spill-pa-norsk.exe** på Windows eller **Spill-pa-norsk** på Linux.
+3. Kontroller spillmappa og velg **Installer norsk**. Installatøren kjenner igjen Windows/Proton og native Linux.
+4. På Linux: kopier det viste Steam-startalternativet. [Se veiledningen](INSTALLASJON.md) hvis du allerede har egne valg.
+5. Start fra Steam. Åpne **Options → Language**, gå helt til høyre og velg **Norsk bokmål**.
+
+## Har du allerede BepInEx?
+
+[ZIP-en med kun oversettelsen](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-kun-oversettelsen.zip) inneholder ferdige modfiler for Windows/Proton og native Linux. Den krever et kompatibelt BepInEx-oppsett; følg [manuell installasjon](MANUELL-INSTALLASJON.md).
+
+## Teststatus
+
+Native Linux er kjørt i en isolert spillkopi med kontroll av tekstene og språkvalget. Automatiske tester og oppstart av ferdig installatør kjøres på Windows og Linux. Full spilløkt på Windows/Proton og fysisk Steam Deck gjenstår. Se [testresultater](installer/TESTRESULTATER.md).
 
 ## Hjelp og bidrag
 

@@ -1,0 +1,47 @@
+name: Installer Windows og Linux
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, feature/felles-installer]
+    paths: ['installer/**', '.github/workflows/installer.yml', 'nb/**', 'mod/**', 'MANUELL-INSTALLASJON.md', 'LICENSE']
+  pull_request:
+    paths: ['installer/**', 'mod/**', 'nb/**', '.github/workflows/installer.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: installer/requirements.txt
+      - name: Linux GUI system libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0
+      - run: python -m pip install -r installer/requirements.txt
+      - run: python -m unittest discover -s installer/tests -v
+      - run: python installer/package.py --build
+      - name: Start ferdig GUI uten å endre spillfiler
+        shell: python
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          import subprocess, sys
+          suffix = '.exe' if sys.platform == 'win32' else ''
+          subprocess.run(['installer/native/YookaLaylee-Norsk/Spill-pa-norsk' + suffix, '--smoke-test'], check=True, timeout=90)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yooka-installer-${{ matrix.os }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
