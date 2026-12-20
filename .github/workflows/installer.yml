@@ -2,10 +2,10 @@ name: Installer Windows og Linux
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/felles-installer]
-    paths: ['installer/**', '.github/workflows/installer.yml', 'nb/**', 'mod/**', 'MANUELL-INSTALLASJON.md', 'LICENSE']
+    branches: [main]
+    paths: ['.gitmodules', 'installer/**', '.github/workflows/installer.yml', 'nb/**', 'mod/**', 'MANUELL-INSTALLASJON.md', 'LICENSE']
   pull_request:
-    paths: ['installer/**', 'mod/**', 'nb/**', '.github/workflows/installer.yml']
+    paths: ['.gitmodules', 'installer/**', 'mod/**', 'nb/**', '.github/workflows/installer.yml']
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
@@ -24,11 +26,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: installer/requirements.txt
+          cache-dependency-path: installer/shared/requirements.txt
       - name: Linux GUI system libraries
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0
       - run: python -m pip install -r installer/requirements.txt
+      - run: python -m unittest discover -s installer/shared/tests -v
       - run: python -m unittest discover -s installer/tests -v
       - run: python installer/package.py --build
       - name: Start ferdig GUI uten å endre spillfiler
@@ -36,9 +39,12 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          import subprocess, sys
+          import subprocess, sys, tempfile
+          from pathlib import Path
           suffix = '.exe' if sys.platform == 'win32' else ''
-          subprocess.run(['installer/native/YookaLaylee-Norsk/Spill-pa-norsk' + suffix, '--smoke-test'], check=True, timeout=90)
+          executable = Path('installer/native/YookaLaylee-Norsk/Spill-pa-norsk' + suffix).resolve()
+          with tempfile.TemporaryDirectory() as folder:
+              subprocess.run([str(executable), '--smoke-test'], cwd=folder, check=True, timeout=90)
       - uses: actions/upload-artifact@v4
         with:
           name: yooka-installer-${{ matrix.os }}

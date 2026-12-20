@@ -2,7 +2,7 @@
 
 Vi anbefaler installatøren. Den inkluderer BepInEx og oversettelsen og finner riktig oppsett for spillet ditt. Ingen Python, Mono-verktøy eller terminal er nødvendig.
 
-[Windows](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-windows-x64.zip) · [Linux](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.0/yooka-laylee-norsk-v0.3.0-linux-x64.tar.gz)
+[Windows](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.1/yooka-laylee-norsk-v0.3.1-windows-x64.zip) · [Linux](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.3.1/yooka-laylee-norsk-v0.3.1-linux-x64.tar.gz)
 
 Gjelder originalspillet fra 2017, Steam-bygg **5047809**, Windows x64 / Proton og **native Linux x64**. Ikke Yooka-Replaylee eller 32-bit-utgaven. Linux-installatøren støtter begge spillutgavene.
 

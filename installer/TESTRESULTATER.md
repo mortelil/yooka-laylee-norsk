@@ -1,3 +1,13 @@
+# Felles installatør – v0.3.1
+
+Kontrollert 21. desember 2026:
+
+- Fellesmotoren har 43 automatiske tester for filkontroll, installasjon, fjerning, tilbakeføring, genererte språkfiler, varianter og GUI.
+- Installert med tidligere motor, kontrollert og reinstallert med fellesmotoren, deretter fjernet i en isolert kopi av spillets kontrollerte filer. Originalfilene var uendret, og BepInEx ble beholdt.
+- Felleskoden er låst som Git-submodul; spillerne får fortsatt en komplett offline-pakke og en separat ZIP med kun oversettelsen.
+
+Tidligere testing av selve språktillegget og plattformbegrensninger er dokumentert nedenfor.
+
 # Teststatus – Yooka-Laylee v0.3.0
 
 Kontrollert lokalt 20. desember 2026:

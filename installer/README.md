@@ -1,20 +1,23 @@
 # Felles installatør – Yooka-Laylee
 
-Samme PySide6-grensesnitt og installasjonsmotor som Lil Gator Game og Untitled Goose Game. Denne adapteren støtter Windows x64 / Proton og native Linux x64. Spillfiler, Steam-ID, kontrollsummer, oppstartsveiledning og payload per plattform ligger i bundle/game.json.
+Spilladapteren bruker [Spill på norsk – felles installatør](https://github.com/mortelil/spill-pa-norsk-installer), låst til en bestemt commit som Git-submodul i `installer/shared`. Grensesnitt, motor, tester, avhengigheter og GUI-pakking vedlikeholdes der. Dette repoet beholder oversettelsen, spilltilpasningene og egne utgivelser.
 
 ## Bygg
 
 Bruk Python 3.12 og .NET SDK 8. Installer Python-avhengigheter fra installer/requirements.txt. Kjør:
 
 ```
+git submodule update --init --recursive
+python -m pip install -r installer/requirements.txt
+python -m unittest discover -s installer/shared/tests -v
 python -m unittest discover -s installer/tests -v
 python installer/package.py --build
 ```
 
 GitHub Actions bygger på Windows og Ubuntu 22.04 og starter den ferdige appen. Build_mod.py bruker offentlige .NET 3.5-referansebiblioteker og BepInEx/Mono.Cecil fra hash-låste byggeinnganger. Ingen spillfiler er nødvendige for bygging eller inkludert i utgivelsen.
 
-- app.py: felles vindu, bakgrunnsarbeid og variantavhengig Steam-veiledning.
-- core.py: Steam-søk, variantvalg, kontroll av originalfiler, transaksjon, kvittering og fjerning. Skriptrettigheter bevares også ved tilbakeføring. Eksisterende BepInEx-innstillinger overskrives ikke.
+- shared/app.py: felles vindu, bakgrunnsarbeid og variantavhengig Steam-veiledning.
+- shared/core.py: Steam-søk, variantvalg, kontroll av originalfiler, transaksjon, kvittering og fjerning. Skriptrettigheter bevares også ved tilbakeføring. Eksisterende BepInEx-innstillinger overskrives ikke.
 - package.py/build_mod.py: Yooka-Laylee-adapter, deterministisk C#-bygg og pakking.
 - mod/NorskPatcher.cs: BepInEx-preloader som legger til et virtuelt språkvalg og kaller tekstoverlegget etter lasting av engelske tekster. Original Assembly-CSharp.dll skrives aldri.
 - mod/YookaNorsk.cs: egne oversatte tekster i minnet, med originaltekst for uendrede felt. Norsk.valg lagres separat.
@@ -30,6 +33,8 @@ Eksisterende lasterfiler må matche det testede oppsettet. Egne konfigurasjonsva
 
 Native Linux-testene bruker egen innstillingsmappe og testplugin. Testene deaktiverer Steam-integrasjon i minnet og prøver språkvalg og tekster, ikke full spilling. Testkode og spillfiler følger ikke med programpakkene. Se TESTRESULTATER.md.
 
-## Felles repo
+## Oppdatere fellesinstallatøren
 
-Installatøren er foreløpig kopiert fra de andre spillrepoene og utvidet med varianter. Et eget repo for UI, motor, tester og byggelogikk anbefales før flere spill legges til. Spillrepoene kan da låse en versjon av motoren og beholde oversettelser, manifest, adapter og egne utgivelser.
+Hent og sjekk ut en testet tag eller commit i `installer/shared`. Commit submodulendringen i dette repoet og kjør Windows- og Linux-bygg før publisering. Ikke kopier fellesfiler inn i spillrepoet. Spillspesifikke endringer gjøres i adapteren og manifestet.
+
+`gui-kilder.zip` inkluderer både adapteren og den låste felleskoden med MIT-lisens. Den kan bygges uten Git-submoduler. Ved vanlig Git-kloning brukes `git clone --recurse-submodules`, eller kommandoen ovenfor.
