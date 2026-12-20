@@ -9,7 +9,7 @@ Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspille
 **Spillutgave** · Steam-bygg 5047809 · Windows x64, Windows via Proton, eller native Linux x64.<br>
 **Alt følger med** · Installatøren inkluderer BepInEx og oversettelsen. Du trenger ikke Python eller Mono-verktøy.
 
-![Yooka-Laylee – Norsk melding om automatisk lagring](skjermbilde.png)
+![Yooka-Laylee – Rextro forteller på norsk om en premie for toppscore](skjermbilde.png)
 
 ## Slik kommer du i gang
 
