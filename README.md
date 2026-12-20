@@ -7,6 +7,8 @@ Få dialog, menyer, quiz og arkadespill på norsk. Pakken gjelder originalspille
 **Spillutgave** · Steam · originalspillet fra 2017<br>
 **Du trenger** · Windows x64-utgaven (bygg 5047809), Python 3.10 eller nyere, Mono 6 og Mono.Cecil 0.11.1.
 
+![Yooka-Laylee – Norsk melding om automatisk lagring](skjermbilde.png)
+
 ## Slik kommer du i gang
 
 1. Lukk spillet og finn mappa med `YookaLaylee64.exe`. Ta en kopi av `YookaLaylee64_Data/Managed/Assembly-CSharp.dll` før installasjon.
