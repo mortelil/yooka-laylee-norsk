@@ -1,41 +1,43 @@
 # 🇳🇴 Yooka-Laylee – Norsk oversettelse
 
-**[Last ned yooka-laylee-norsk-v0.1.0.zip](https://github.com/mortelil/yooka-laylee-norsk/releases/tag/v0.1.0)** under «Assets». Pakken gir norsk bokmål i menyer, dialog, quiz og arkadespill. GitHubs «Source code» er kildearkiver for bidragsytere.
+**[Last ned yooka-laylee-norsk-v0.2.0.zip](https://github.com/mortelil/yooka-laylee-norsk/releases/download/v0.2.0/yooka-laylee-norsk-v0.2.0.zip)** og velg Norsk bokmål eller English i språkmenyen uten omstart. Samme pakke brukes på alle plattformer nedenfor. GitHubs «Source code» er kildearkiver for bidragsytere.
 
-Dette er en uoffisiell forhåndsutgave for [Yooka-Laylee fra 2017](https://www.playtonicgames.com/game/yooka-laylee/), Steam-app 360830. Den gjelder ikke Yooka-Replaylee. Alle 3130 felt i språkfila er gjennomgått og korrekturlest. 2943 er oversatt, 183 beholdes blant annet for navn, tall og lyder, og fire var tomme.
+Uoffisiell forhåndsutgave for Yooka-Laylee (2017), Steam 360830, Windows x64 bygg 5047809. Gjelder ikke Yooka-Replaylee. Alle 3 130 tekstfelt er gjennomgått. 2 942 norske endringer dekker blant annet menyer, dialog, quiz og arkadespill. 188 felt beholdes, inkludert navn, lyder, tomme felt og språkvalget English.
 
-## Passer pakken til min utgave?
+## Installasjon
 
-Testet på en lokal kopi fra Steam-bygg 5047809 under Linux. Verktøyet godtar bare en identisk britisk-engelsk språkfil. SHA-256 er `3b8e4127e07ad3ac83ba087dde26122c4e334c608d681a383e0f0988c93171e6`.
-
-Installasjon, gjenlesing og avinstallasjon er filtestet. Spillet er ikke prøvespilt. Tekstbredde, spesialtegn, knappeikoner, replikktempo og quizfasit må sjekkes i spillet. SteamOS, Steam Deck og Windows kan prøve samme pakke hvis fila stemmer. Disse fremgangsmåtene er ikke testet direkte på enhetene. Andre utgaver er ikke verifisert.
-
-## Slik spiller du på norsk
-
-1. Lukk spillet. Last ned zip-fila over og pakk den ut i en egen skrivbar mappe. Behold mappa til avinstallasjon. Du trenger Python 3 med venv og pip, samt nett ved første oppsett. Filtesten brukte Python 3.14.
-2. Finn spillet i Steam-biblioteket. Høyreklikk eller bruk tannhjulet, velg **Administrer → Bla gjennom lokale filer**. I den kontrollerte kopien ligger fila under `YookaLaylee64_Data/StreamingAssets/AssetBundles/text.en_gb` fra spillmappa. På andre systemer kan du søke etter `text.en_gb` i spillmappa. Bruk hele filstien i kommandoene. Ta gjerne en ekstra kopi av fila utenfor spillmappa. Verktøyet sikkerhetskopierer den automatisk og rører ingen lagringsfiler.
-3. Åpne en terminal i den utpakkede mappa. Velg én kommandoblokk under og bytt ut eksempelstien. På SteamOS kan du bruke skrivebordsmodus og en eksisterende Distrobox med Python og tilgang til spillmappa. Systempartisjonen trenger ingen endringer.
-4. Vent på `OK`. Start spillet og velg engelsk dersom et annet språk er aktivt. Patchen erstatter det engelske språksporet. Se etter «Innstillinger» i hovedmenyen og «Norsk bokmål» under språk.
+1. Lukk spillet. Finn spillmappen i Steam via **Administrer → Bla gjennom lokale filer**. Velg mappen med YookaLaylee64.exe. Ta gjerne en ekstra kopi av YookaLaylee64_Data/Managed/Assembly-CSharp.dll utenfor spillmappen.
+2. Bruker du [v0.1.0](https://github.com/mortelil/yooka-laylee-norsk/releases/tag/v0.1.0), kjør først den gamle pakkens `python patch.py avinstaller "/sti/til/text.en_gb"` med fila i YookaLaylee64_Data/StreamingAssets/AssetBundles. Ny installasjon krever originale filer.
+3. Pakk ut ZIP-fila i en egen mappe og behold den. Du trenger Python 3.10+ med pip og venv, Mono 6 med kommandoen `mono` og Mono.Cecil 0.11.1 i Monos bibliotek eller ved siden av Build.exe. På Ubuntu kan du bruke mono-devel og libmono-cecil-private-cil. På SteamOS kan du bruke en eksisterende Distrobox med tilgang til spillmappen. På Windows må Mono være i PATH.
+4. Åpne terminalen i utpakket mappe og erstatt eksempelstien med spillmappen.
 
 **Linux og SteamOS**
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python patch.py installer "/sti/til/text.en_gb"
+.venv/bin/python install.py installer "/sti/til/YookaLaylee"
 ```
 
-**Windows, PowerShell med Python-startprogrammet**
+**Windows PowerShell**
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe patch.py installer "C:\sti\til\text.en_gb"
+.\.venv\Scripts\python.exe install.py installer "C:\sti\til\YookaLaylee"
 ```
 
-## Avinstallering, oppdatering og feil
+5. Vent på OK. Start spillet og gå til **Options → Language**. Gå helt til høyre for Norsk bokmål. Se etter «Språk». Velg English for å bytte tilbake. Norsk gjelder hele installasjonen og lagres i Managed/Norsk.valg. Spillmappen må være skrivbar.
 
-Lukk spillet. Kjør siste kommando fra samme mappe med `avinstaller` i stedet for `installer`. Behold `text.en_gb.nb.bak` og `text.en_gb.nb.sha256` ved siden av språkfila til verktøyet har gjenopprettet originalen. Avinstaller før en oppdatering og installer så den nye pakken.
+## Avinstallering og feil
 
-Hvis teksten er engelsk, kontroller språkvalg og spillmappe og start spillet på nytt. En Steam-oppdatering kan ha erstattet fila. Ved versjonsfeil eller ødelagt kopi, ta vare på sikkerhetskopiene utenfor spillmappa. Bruk Steams kontroll av spillfiler for å hente riktig original. Det kan også tilbakestille andre modifikasjoner. Ikke legg en gammel språkfil over en nyere versjon. Ved manglende bokstaver eller andre feil, [meld fra her](https://github.com/mortelil/yooka-laylee-norsk/issues/new/choose).
+Lukk spillet og gjenta siste kommando med `avinstaller` i stedet for `installer` før oppdateringer. Behold Managed/Assembly-CSharp.dll.norsk.bak og Norsk.json fram til da. Verktøyet gjenoppretter spillkoden og fjerner norskpakken. Det endrer ingen lagringsfiler. Ved avinstallasjon brukes profilens vanlige språk.
+
+Hvis norsk mangler, kontroller spillmappe, skrivetilgang og versjon. Steam kan ha erstattet spillkoden. Ved versjonsfeil, ta vare på sikkerhetskopiene og bruk Steams kontroll av spillfiler. Dette kan tilbakestille andre modder. Unngå å legge gammel spillkode over en nyere utgave. [Meld fra om manglende tegn eller andre feil](https://github.com/mortelil/yooka-laylee-norsk/issues/new/choose).
+
+## Teststatus
+
+Testet i en isolert kopi med Unity uten grafikk under Wine på SteamOS. Språkbytte, omstart, testprofil, innlasting av testlagring og avinstallasjon er kontrollert. Grafisk visning, fysisk kontroller, vanlig spilling, Steam Cloud, Windows og Steam Deck er ikke verifisert. Verktøyet endrer Assembly-CSharp.dll lokalt og kan kollidere med andre modder.
+
+[Mono](https://github.com/mono/mono/blob/main/LICENSE) og [Mono.Cecil](https://github.com/jbevain/cecil/blob/master/LICENSE.txt) installeres separat.
 
 ## Rettigheter og bidrag
 

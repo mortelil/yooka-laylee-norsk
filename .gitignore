@@ -17,3 +17,7 @@ dist/
 *.bundle
 *.sav
 endringer.json
+
+*.dll
+*.exe
+*.pdb

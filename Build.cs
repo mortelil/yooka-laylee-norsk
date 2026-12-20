@@ -1,0 +1,64 @@
+using System;
+using System.IO;
+using System.Linq;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using static Mono.Cecil.Cil.OpCodes;
+using I = Mono.Cecil.Cil.Instruction;
+
+class Build {
+    static MethodDefinition Method(TypeDefinition t,string n) {return t.Methods.Single(m=>m.Name==n);}
+    static FieldDefinition Field(TypeDefinition t,string n) {return t.Fields.Single(f=>f.Name==n);}
+    static MethodReference CallIn(MethodDefinition m,string n) {
+        return m.Body.Instructions.Select(i=>i.Operand).OfType<MethodReference>().First(r=>r.Name==n);
+    }
+    static void Prefix(MethodDefinition m,params I[] code) {
+        var start=m.Body.Instructions.First();
+        foreach(var i in code) m.Body.GetILProcessor().InsertBefore(start,i);
+    }
+    static void Main(string[] args) {
+        var resolver=new DefaultAssemblyResolver();
+        resolver.AddSearchDirectory(Path.GetDirectoryName(args[0]));
+        var mod=ModuleDefinition.ReadModule(args[0], new ReaderParameters{AssemblyResolver=resolver});
+        var helper=ModuleDefinition.ReadModule("Norsk.dll").GetType("Norsk");
+        var active=mod.ImportReference(Method(helper,"Active"));
+        var choose=mod.ImportReference(Method(helper,"Choose"));
+        var menu=mod.GetType("FrontendLanguageScreenController");
+        var text=mod.GetType("TextManager");
+        var selected=Field(menu,"m_selectedLanguage");
+        var setup=Field(menu,"m_languageSetup");
+        var data=Field(mod.GetType("LanguageSetup"),"data");
+        var label=Method(menu,"SetLanguageText");
+        var move=Method(menu,"OnLanguageChanged");
+        var change=Method(menu,"ChangeLanguage");
+        var current=Method(menu,"GetCurrentLanguage");
+        // Extend only the right arrow and rightward movement bounds.
+        foreach(var m in new[]{label,move}) {
+            var len=m.Body.Instructions.Last(i=>i.OpCode==Ldlen).Next;
+            if(len.OpCode!=Conv_I4 || len.Next.OpCode!=Ldc_I4_1) throw new InvalidDataException();
+            var il=m.Body.GetILProcessor();
+            il.InsertAfter(len,I.Create(Add));
+            il.InsertAfter(len,I.Create(Ldc_I4_1));
+        }
+        Func<I[]> count=()=>new[]{I.Create(Ldarg_0),I.Create(Ldfld,setup),I.Create(Ldfld,data),I.Create(Ldlen),I.Create(Conv_I4)};
+        Func<I[]> pair=()=>new[]{I.Create(Ldarg_0),I.Create(Ldfld,selected)}.Concat(count()).ToArray();
+        Prefix(label,pair().Concat(new[]{
+            I.Create(Bne_Un,label.Body.Instructions.First()),I.Create(Ldarg_0),I.Create(Ldfld,Field(menu,"m_languageText")),
+            I.Create(Ldstr,"< Norsk bokmål"),I.Create(Callvirt,CallIn(label,"set_text")),I.Create(Ret)}).ToArray());
+        // Never index the physical array at the virtual slot, even on write failure.
+        var first=change.Body.Instructions.First();
+        var reload=change.Body.Instructions.Single(i=>i.Offset==0x2f);
+        var check=I.Create(Ldloc_0);
+        Prefix(change,pair().Concat(new[]{
+            I.Create(Ceq),I.Create(Dup),I.Create(Call,choose),I.Create(Pop),
+            I.Create(Brfalse,first),I.Create(Call,CallIn(change,"get_instance")),I.Create(Stloc_0),
+            check,I.Create(Brtrue,reload),I.Create(Ret)}).ToArray());
+        Prefix(current,new[]{I.Create(Call,active),I.Create(Brfalse,current.Body.Instructions.First()),I.Create(Ldarg_0)}
+            .Concat(count()).Concat(new[]{I.Create(Stfld,selected),I.Create(Ret)}).ToArray());
+        var lang=Method(text,"GetLanguage");
+        Prefix(lang,I.Create(Call,active),I.Create(Brfalse,lang.Body.Instructions.First()),I.Create(Ldc_I4,26),I.Create(Ret));
+        var locale=Method(text,"GetLocale");
+        Prefix(locale,I.Create(Ldarg_1),I.Create(Ldc_I4,26),I.Create(Bne_Un,locale.Body.Instructions.First()),I.Create(Ldstr,"nb_no"),I.Create(Ret));
+        mod.Write(args[1]);
+    }
+}
