@@ -50,7 +50,7 @@ out.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=out) as folder:
     root = Path(folder)
     package = root/NAME
-    files = ['patch.py','requirements.txt','LESMEG.txt','LICENSE','LICENSES/CC0-1.0.txt','LICENSES/MIT.txt']
+    files = ['patch.py','requirements.txt','LESMEG.txt','LICENSE']
     with zipfile.ZipFile(package,'w') as z:
         for name in files:
             z.writestr(zipfile.ZipInfo(name),Path(name).read_bytes(),zipfile.ZIP_DEFLATED)

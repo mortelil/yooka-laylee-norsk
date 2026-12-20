@@ -1,22 +1,3 @@
-Yooka-Laylee (2017) på bokmål • v0.1.0 • forhåndsutgave
-https://github.com/mortelil/yooka-laylee-norsk#readme
+Installasjon og språkvalg
 
-Lukk spillet. Pakk ut alt og åpne terminalen i denne mappa. Finn text.en_gb
-via Steams lokale spillfiler. Erstatt eksempelstien med full sti til fila.
-Du trenger Python 3 med pip og venv. Første oppsett krever normalt nett.
-
-Linux og SteamOS
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python patch.py installer "/sti/til/text.en_gb"
-
-Windows PowerShell (utestet)
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe patch.py installer "C:\sti\til\text.en_gb"
-
-Velg engelsk språkspor. Se etter «Innstillinger». Ikke slett .nb.bak eller
-.nb.sha256 ved siden av språkfila. For å gjenopprette originalen, lukk
-spillet og gjenta siste kommando med avinstaller i stedet for installer.
-Gjør dette før oppdatering. Filtestet på Linux, ikke prøvespilt.
-Uoffisiell oversettelse uten garanti. Se LICENSE.
+Se https://github.com/mortelil/yooka-laylee-norsk#readme for veiledningen til språkvelgeren.

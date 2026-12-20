@@ -11,7 +11,7 @@ subprocess.run(['mcs','-nostdlib','-noconfig',f'-r:{managed}/mscorlib.dll',
 subprocess.run(['mcs',f'-r:{cecil}','-out:dist/Build.exe','Build.cs'],check=True)
 package = out/'yooka-laylee-norsk-v0.2.0.zip'
 with zipfile.ZipFile(package,'w',zipfile.ZIP_DEFLATED) as z:
-    for f in ['README.md','LICENSE','LICENSES/MIT.txt','LICENSES/CC0-1.0.txt',
+    for f in ['README.md','INSTALLASJON.md','LICENSE',
               'requirements.txt','install.py','check.py','patch.py','Build.cs','Norsk.cs']:
         z.write(f)
     for f in sorted(Path('nb').glob('*.json')):
